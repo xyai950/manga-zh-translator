@@ -22,7 +22,14 @@ class OcrEngineCatalogTest {
     }
     @Test fun everyEngineHasOneCatalogEntryAndOneName() {
         val engines = OcrEngineCatalog.options.map { it.engine }
-        assertEquals(OcrEngineKind.entries.toSet(), engines.toSet())
+        // 定制版：云端引擎不再进入选择列表，断言同步收窄。
+        val cloudOnly = setOf(
+            OcrEngineKind.BAIDU,
+            OcrEngineKind.TENCENT,
+            OcrEngineKind.YOUDAO,
+            OcrEngineKind.PADDLE_AI_STUDIO,
+        )
+        assertEquals(OcrEngineKind.entries.toSet() - cloudOnly, engines.toSet())
         assertEquals(engines.size, engines.distinct().size)
         OcrEngineCatalog.options.forEach { assertEquals(it, OcrEngineCatalog.option(it.engine)) }
     }

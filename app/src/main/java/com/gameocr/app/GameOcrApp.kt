@@ -56,6 +56,9 @@ class GameOcrApp : Application(), Configuration.Provider {
         // 持续把脱敏后的 settings 快照塞给 CrashRecorder，crash 时同步读这个内存值即可，
         // 避免 crash handler 走 DataStore IO 二次 crash。
         appScope.launch {
+            runCatching { settingsRepository.applyCustomJaZhDefaultsOnce() }
+        }
+        appScope.launch {
             runCatching { settingsRepository.migratePlaintextSecretsIfNeeded() }
                 .onSuccess { migrated ->
                     if (migrated > 0) {

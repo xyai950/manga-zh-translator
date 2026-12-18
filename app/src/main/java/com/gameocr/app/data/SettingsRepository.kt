@@ -160,6 +160,8 @@ class SettingsRepository internal constructor(
         val CustomBorder = intPreferencesKey("overlay_custom_border")
         val CustomBorderW = intPreferencesKey("overlay_custom_border_w")
         val TranslatorEng = stringPreferencesKey("translator_engine")
+        /** 定制版一次性迁移标记：老用户升级时把链路拉回「日译中 + 全离线」。 */
+        val CustomJaZhDefaults = booleanPreferencesKey("custom_ja_zh_defaults_v1")
         val OpenAiProvider = stringPreferencesKey("openai_provider")
         val DeeplKey = stringPreferencesKey("deepl_key")
         val DeeplPro = booleanPreferencesKey("deepl_pro")
@@ -359,6 +361,25 @@ class SettingsRepository internal constructor(
         .flowOn(Dispatchers.IO)
 
     suspend fun get(): Settings = settings.first()
+
+    /**
+     * 定制版一次性迁移。
+     *
+     * 背景：这一版把默认值改成了「日语 → 简体中文、日漫 OCR、端侧翻译」，但 DataStore 里
+     * 已有配置会盖住默认值，老用户升级后仍然是原来的设置。所以这里做一次性的强制写入，
+     * 只跑一次，之后用户手动改的偏好不会被再覆盖。
+     */
+    suspend fun applyCustomJaZhDefaultsOnce() {
+        settingsStore.edit { prefs ->
+            if (prefs[Keys.CustomJaZhDefaults] != true) {
+                prefs[Keys.SourceLang] = "ja"
+                prefs[Keys.TargetLang] = "zh-CN"
+                prefs[Keys.OcrEngine] = OcrEngineKind.MANGA_OCR_JA.name
+                prefs[Keys.TranslatorEng] = TranslatorEngine.GOOGLE_ML_KIT.name
+                prefs[Keys.CustomJaZhDefaults] = true
+            }
+        }
+    }
 
     suspend fun recordMainScreenEntryForSharePrompt(): Boolean {
         var eligibleToShow = false
