@@ -102,7 +102,7 @@ android {
 
                 arguments += "-DGGML_NATIVE=OFF"
                 arguments += "-DGGML_BACKEND_DL=ON"
-                arguments += "-DGGML_VULKAN=ON"
+                arguments += "-DGGML_VULKAN=OFF"
                 // **必须 ON**：BACKEND_DL=ON 模式下 ggml 启动时扫 native lib dir 找
                 // `libggml-cpu-android_*.so` 多变体文件做 dlopen。关了 ALL_VARIANTS 只产
                 // libggml-cpu.so（无后缀），扫不到 → "no backends are loaded" → loadModel 必败。
