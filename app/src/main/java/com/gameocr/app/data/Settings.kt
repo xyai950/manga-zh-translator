@@ -38,11 +38,11 @@ data class Settings(
     val anthropicApiKey: String = "",
     val anthropicModel: String = DEFAULT_ANTHROPIC_MODEL,
     /** BCP-47 源语言代码（如 "auto"/"ja"/"zh-CN"）。从全部 [Languages.ALL] 中选取。 */
-    val sourceLang: String = Languages.AUTO.code,
+    val sourceLang: String = "ja",
     val targetLang: String = "zh-CN",
     val promptTemplate: String = DEFAULT_PROMPT,
     val openAiRequestOptions: OpenAiRequestOptions = OpenAiRequestOptions(),
-    val ocrEngine: OcrEngineKind = OcrEngineKind.ML_KIT_AUTO,
+    val ocrEngine: OcrEngineKind = OcrEngineKind.MANGA_OCR_JA,
     val autoOcr: AutoOcrSettings = AutoOcrSettings(),
     val captureLoopIntervalMs: Long = 2000L,
     val loopTriggerMode: LoopTriggerMode = LoopTriggerMode.SETTLED_PAGE,
@@ -197,7 +197,7 @@ data class Settings(
     /** PaddleOCR doc-orientation ONNX model mirror. Empty = official HuggingFace source. */
     val orientationModelMirrorUrl: String = "",
     val a11yVolumeTrigger: Boolean = false,
-    val translatorEngine: TranslatorEngine = TranslatorEngine.OPENAI,
+    val translatorEngine: TranslatorEngine = TranslatorEngine.GOOGLE_ML_KIT,
     val openAiProvider: OpenAiProvider = OpenAiProvider.CUSTOM,
     val translationGlossaryEnabled: Boolean = true,
     /** Master gate for source-preservation matching; individual entry states remain untouched. */
@@ -791,11 +791,11 @@ object TranslationPresetCatalog {
             name = BUILTIN_MANGA_JA_ZH_NAME,
             shortName = "Manga",
             settings = Settings().copy(
-                sourceLang = "ja",
-                targetLang = "zh-CN",
+                sourceLang = LanguagePairCatalog.default.sourceLang,
+                targetLang = LanguagePairCatalog.default.targetLang,
                 ocrEngine = OcrEngineKind.MANGA_OCR_JA,
                 paddleModelVersion = MangaOcrModelPolicy.recommendedDetectorVersion,
-                translatorEngine = TranslatorEngine.LOCAL_SAKURA,
+                translatorEngine = TranslatorEngine.GOOGLE_ML_KIT,
                 overlayStyleMode = OverlayStyleMode.ADAPTIVE,
                 overlayTheme = OverlayTheme.CLASSIC_DARK,
                 mergeAdjacentBlocks = false,

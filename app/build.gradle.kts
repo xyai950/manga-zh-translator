@@ -121,7 +121,7 @@ require(mangaOcrBatchSize in setOf(1, 2, 4, 8)) {
 // the FP32 decoder's own. -PmangaOcrSpeculative=false builds an FP32-only variant for comparison.
 val mangaOcrSpeculative = providers
     .gradleProperty("mangaOcrSpeculative")
-    .orElse("true")
+    .orElse("false")
     .get()
     .toBooleanStrict()
 

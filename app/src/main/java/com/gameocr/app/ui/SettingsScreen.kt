@@ -4048,51 +4048,6 @@ fun SettingsScreen(
                         onDismiss = { showMlKitMoreLanguages = false },
                     )
                 }
-                Text(
-                    stringResource(R.string.settings_translator_group_cloud_llm),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    EngineChip(
-                        translatorEngine,
-                        TranslatorEngine.OPENAI,
-                        stringResource(R.string.settings_engine_openai_llm),
-                        selected = translatorEngine == TranslatorEngine.OPENAI && !bilibiliSelected,
-                    ) { selectTranslatorEngine(it) }
-                    EngineChip(translatorEngine, TranslatorEngine.ANTHROPIC, stringResource(R.string.settings_engine_anthropic_llm)) { selectTranslatorEngine(it) }
-                }
-                Text(
-                    stringResource(R.string.settings_translator_group_cloud),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    EngineChip(translatorEngine, TranslatorEngine.DEEPL, stringResource(R.string.settings_engine_deepl)) { selectTranslatorEngine(it) }
-                    EngineChip(translatorEngine, TranslatorEngine.NIUTRANS, stringResource(R.string.settings_engine_niutrans)) { selectTranslatorEngine(it) }
-                    EngineChip(translatorEngine, TranslatorEngine.GOOGLE, stringResource(R.string.settings_engine_google)) { selectTranslatorEngine(it) }
-                    EngineChip(
-                        translatorEngine,
-                        TranslatorEngine.OPENAI,
-                        stringResource(R.string.settings_engine_bilibili_index),
-                        selected = bilibiliSelected,
-                    ) {
-                        translatorEngine = it
-                        openAiProvider = OpenAiProvider.BILIBILI
-                    }
-                    EngineChip(translatorEngine, TranslatorEngine.VOLC, stringResource(R.string.settings_engine_volc)) { selectTranslatorEngine(it) }
-                    EngineChip(translatorEngine, TranslatorEngine.BAIDU_FANYI, stringResource(R.string.settings_engine_baidu_fanyi)) { selectTranslatorEngine(it) }
-                    EngineChip(translatorEngine, TranslatorEngine.TENCENT, stringResource(R.string.settings_engine_tencent)) { selectTranslatorEngine(it) }
-                    EngineChip(translatorEngine, TranslatorEngine.YOUDAO_PICTRANS, stringResource(R.string.settings_engine_youdao_pictrans)) { selectTranslatorEngine(it) }
-                }
 
                 if (translatorEngine == TranslatorEngine.OPENAI && !bilibiliSelected) {
                     SettingsSearchTarget(
