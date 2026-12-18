@@ -226,7 +226,11 @@ android {
         // → "no backends are loaded" → loadModel 必败。
         // 腾讯官方 Hy-MT demo APK manifest 里 extractNativeLibs=true 同此目的。
         jniLibs {
-            useLegacyPackaging = true
+            // 定制版不再预装本地大模型，关闭 legacy 打包，让下面的排除规则真正生效
+            useLegacyPackaging = false
+            // 定制版：本地大模型默认不装，Vulkan 后端整整 20 MB 纯占体积，
+            // CPU 后端（libggml-cpu-android_*.so）仍在，真要用本地模型也能跑。
+            excludes += "**/libggml-vulkan.so"
         }
     }
 }
