@@ -29,7 +29,7 @@ object LanguagePairCatalog {
 
     /** 新建预设时使用的语言对。 */
     val default: TranslationLanguagePair
-        get() = JA_ZH
+        get() = TranslationLanguagePair.JA_ZH
 
     fun find(sourceLang: String, targetLang: String): TranslationLanguagePair? =
         TranslationLanguagePair.entries.firstOrNull {
